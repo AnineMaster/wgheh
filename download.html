@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Download</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .box {
+      text-align: center;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2 id="status">Download shuru ho raha hai...</h2>
+    <p>Agar automatic download na ho, toh button dabayein:</p>
+    <button onclick="startDownload()">Download HTML File</button>
+  </div>
+
+  <script>
+    const corsUrl = "https://archive.org/cors/ai-studio-code-47/ai_studio_code%20%2847%29.html";
+    const zipFallback = "https://archive.org/compress/ai-studio-code-47";
+    const fileName = "ai_studio_code (47).html";
+
+    async function startDownload() {
+      const status = document.getElementById("status");
+      status.innerText = "File download ho rahi hai...";
+      try {
+        const res = await fetch(corsUrl);
+        if (!res.ok) throw new Error("Network error");
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        status.innerText = "Download Complete!";
+      } catch (err) {
+        status.innerText = "ZIP ke roop mein download ho rahi hai...";
+        window.location.href = zipFallback;
+      }
+    }
+
+    // Page khulte hi automatic download shuru karega
+    window.addEventListener("load", startDownload);
+  </script>
+
+</body>
+</html>
