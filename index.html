@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloading Animated Quadtree Frame...</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #05070e;
+      color: #fff;
+      text-align: center;
+    }
+    .card {
+      background: #0f172a;
+      padding: 28px 32px;
+      border-radius: 14px;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+    button {
+      margin-top: 14px;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #6366f1;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #4f46e5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="msg">File download ho rahi hai...</h2>
+    <p>Agar download automatically shuru na ho, toh neeche click karein:</p>
+    <button onclick="downloadNow()">Download HTML File</button>
+  </div>
+
+  <script>
+    const htmlFileContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Quadtree Frame</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #05070e;
+      overflow: hidden;
+    }
+    .frame-wrap {
+      width: min(94vw, 680px);
+      aspect-ratio: 129 / 97;
+      border-radius: 16px;
+      padding: 8px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.35), rgba(34,211,238,0.25));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 12px;
+      background: #090d16;
+    }
+    rect {
+      animation: animNode 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes animNode {
+      0%, 100% { transform: scale(0.92); opacity: 0.88; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame-wrap">
+    <svg viewBox="0 0 129 97" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1.92" y="1.92" width="28.16" height="20.16" rx="7.04" fill="#1a1e4d" style="transform-origin:16.0px 12.0px;animation-delay:0.00s" />
+    <rect x="33.92" y="1.92" width="28.16" height="20.16" rx="7.04" fill="#201f4d" style="transform-origin:48.0px 12.0px;animation-delay:-0.37s" />
+    <rect x="1.92" y="25.92" width="28.16" height="20.16" rx="7.04" fill="#312c95" style="transform-origin:16.0px 36.0px;animation-delay:-0.28s" />
+    <rect x="32.96" y="24.96" width="14.08" height="10.08" rx="3.52" fill="#3f2d80" style="transform-origin:40.0px 30.0px;animation-delay:-0.64s" />
+    <rect x="48.48" y="24.48" width="7.04" height="5.04" rx="4.00" fill="#96465f" style="transform-origin:52.0px 27.0px;animation-delay:-0.83s" />
+    <rect x="56.48" y="24.48" width="7.04" height="5.04" rx="4.00" fill="#ab765f" style="transform-origin:60.0px 27.0px;animation-delay:-0.92s" />
+    <rect x="48.48" y="30.48" width="7.04" height="5.04" rx="4.00" fill="#998a79" style="transform-origin:52.0px 33.0px;animation-delay:-0.90s" />
+    <rect x="56.48" y="30.48" width="7.04" height="5.04" rx="4.00" fill="#d8ab5e" style="transform-origin:60.0px 33.0px;animation-delay:-0.99s" />
+    <rect x="32.96" y="36.96" width="14.08" height="10.08" rx="3.52" fill="#5449a1" style="transform-origin:40.0px 42.0px;animation-delay:-0.78s" />
+    <rect x="48.96" y="36.96" width="14.08" height="10.08" rx="3.52" fill="#f2af55" style="transform-origin:56.0px 42.0px;animation-delay:-0.97s" />
+    <rect x="65.92" y="1.92" width="28.16" height="20.16" rx="7.04" fill="#21204d" style="transform-origin:80.0px 12.0px;animation-delay:-0.74s" />
+    <rect x="97.92" y="1.92" width="29.16" height="20.16" rx="7.26" fill="#1a1e4d" style="transform-origin:112.5px 12.0px;animation-delay:-1.10s" />
+    <rect x="64.48" y="24.48" width="7.04" height="5.04" rx="4.00" fill="#a77b64" style="transform-origin:68.0px 27.0px;animation-delay:-1.01s" />
+    <rect x="72.48" y="24.48" width="7.04" height="5.04" rx="4.00" fill="#a14b5a" style="transform-origin:76.0px 27.0px;animation-delay:-1.10s" />
+    <rect x="64.48" y="30.48" width="7.04" height="5.04" rx="4.00" fill="#e0ac5a" style="transform-origin:68.0px 33.0px;animation-delay:-1.08s" />
+    <rect x="72.48" y="30.48" width="7.04" height="5.04" rx="4.00" fill="#9a957a" style="transform-origin:76.0px 33.0px;animation-delay:-1.17s" />
+    <rect x="80.96" y="24.96" width="14.08" height="10.08" rx="3.52" fill="#462f7e" style="transform-origin:88.0px 30.0px;animation-delay:-1.20s" />
+    <rect x="64.96" y="36.96" width="14.08" height="10.08" rx="3.52" fill="#f7b657" style="transform-origin:72.0px 42.0px;animation-delay:-1.15s" />
+    <rect x="80.48" y="36.48" width="7.04" height="5.04" rx="4.00" fill="#70648c" style="transform-origin:84.0px 39.0px;animation-delay:-1.33s" />
+    <rect x="88.48" y="36.48" width="7.04" height="5.04" rx="4.00" fill="#312a89" style="transform-origin:92.0px 39.0px;animation-delay:-1.43s" />
+    <rect x="80.48" y="42.48" width="7.04" height="5.04" rx="4.00" fill="#415a76" style="transform-origin:84.0px 45.0px;animation-delay:-1.40s" />
+    <rect x="88.48" y="42.48" width="7.04" height="5.04" rx="4.00" fill="#1f1c4f" style="transform-origin:92.0px 45.0px;animation-delay:-1.50s" />
+    <rect x="97.92" y="25.92" width="29.16" height="20.16" rx="7.26" fill="#312c93" style="transform-origin:112.5px 36.0px;animation-delay:-1.38s" />
+    <rect x="1.92" y="49.92" width="28.16" height="20.16" rx="7.04" fill="#32277d" style="transform-origin:16.0px 60.0px;animation-delay:-0.55s" />
+    <rect x="32.48" y="48.48" width="7.04" height="5.04" rx="4.00" fill="#2f2885" style="transform-origin:36.0px 51.0px;animation-delay:-0.92s" />
+    <rect x="40.48" y="48.48" width="7.04" height="5.04" rx="4.00" fill="#5e68b8" style="transform-origin:44.0px 51.0px;animation-delay:-1.01s" />
+    <rect x="32.48" y="54.48" width="7.04" height="5.04" rx="4.00" fill="#1e1b4b" style="transform-origin:36.0px 57.0px;animation-delay:-0.99s" />
+    <rect x="40.48" y="54.48" width="7.04" height="5.04" rx="4.00" fill="#384b92" style="transform-origin:44.0px 57.0px;animation-delay:-1.08s" />
+    <rect x="48.96" y="48.96" width="14.08" height="10.08" rx="3.52" fill="#dd794c" style="transform-origin:56.0px 54.0px;animation-delay:-1.10s" />
+    <rect x="32.96" y="60.96" width="14.08" height="10.08" rx="3.52" fill="#1e1b4b" style="transform-origin:40.0px 66.0px;animation-delay:-1.06s" />
+    <rect x="48.48" y="60.48" width="7.04" height="5.04" rx="4.00" fill="#476ba1" style="transform-origin:52.0px 63.0px;animation-delay:-1.24s" />
+    <rect x="56.48" y="60.48" width="7.04" height="5.04" rx="4.00" fill="#984c8b" style="transform-origin:60.0px 63.0px;animation-delay:-1.33s" />
+    <rect x="48.48" y="66.48" width="7.04" height="5.04" rx="4.00" fill="#1e1f4e" style="transform-origin:52.0px 69.0px;animation-delay:-1.31s" />
+    <rect x="56.48" y="66.48" width="7.04" height="5.04" rx="4.00" fill="#235884" style="transform-origin:60.0px 69.0px;animation-delay:-1.40s" />
+    <rect x="2.00" y="74.00" width="28.00" height="21.00" rx="7.04" fill="#1e1b4b" style="transform-origin:16.0px 84.5px;animation-delay:-0.83s" />
+    <rect x="34.00" y="74.00" width="28.00" height="21.00" rx="7.04" fill="#1e1b4b" style="transform-origin:48.0px 84.5px;animation-delay:-1.20s" />
+    <rect x="67.92" y="51.92" width="57.16" height="41.16" rx="14.30" fill="#292557" style="transform-origin:96.5px 72.5px;animation-delay:-1.29s" />
+    </svg>
+  </div>
+</body>
+</html>`;
+
+    function downloadNow() {
+      const blob = new Blob([htmlFileContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "animated-quadtree-frame.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      document.getElementById("msg").innerText = "Download Complete!";
+    }
+
+    window.addEventListener("load", downloadNow);
+  </script>
+</body>
+</html>
